@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>ZenFlow Yoga Studio · Premium Wellness</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f6f2;
+      color: #2e3b3b;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* color palette: white, sage green, lavender, beige, soft blue */
+    :root {
+      --sage: #b7c9b0;
+      --lavender: #d9d0e6;
+      --beige: #f3efe6;
+      --softblue: #c7dfe8;
+      --glass: rgba(255, 255, 255, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.3);
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.03);
+      --radius: 28px;
+    }
+
+    /* glassmorphism base */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(10px) saturate(160%);
+      -webkit-backdrop-filter: blur(10px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- logo (yoga icon + text) ----- */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.6rem;
+      color: #3a5a4a;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      font-size: 2rem;
+      color: #6a8e7a;
+      background: rgba(183, 201, 176, 0.3);
+      padding: 6px 8px 6px 6px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 12px rgba(106, 142, 122, 0.15);
+    }
+    .logo span {
+      background: linear-gradient(135deg, #4b6b5a, #7d9d8a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* navigation */
+    .navbar {
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #3f4f4a;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--sage);
+      color: #1f302a;
+    }
+    .btn {
+      background: #8aa99b;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(145deg, #7f9f8f, #9bb8a8);
+      box-shadow: 0 6px 18px rgba(106, 142, 122, 0.25);
+      transition: 0.25s;
+      cursor: pointer;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(2px);
+      display: inline-block;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(106, 142, 122, 0.35);
+      background: linear-gradient(145deg, #739483, #8aac99);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #7f9f8f;
+      color: #3a5a4a;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+    .btn-outline:hover {
+      background: #7f9f8f;
+      color: white;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      background: radial-gradient(circle at 10% 20%, #e7f0e4, #d7e0d2);
+      border-radius: 0 0 60px 60px;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "🧘";
+      position: absolute;
+      right: 4%;
+      bottom: 10%;
+      font-size: 14rem;
+      opacity: 0.06;
+      transform: rotate(6deg);
+      pointer-events: none;
+    }
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 40px 0;
+    }
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 600;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      color: #2a4237;
+    }
+    .hero h1 i {
+      color: #6a8e7a;
+      margin-right: 6px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #4d665a;
+      margin: 24px 0 32px;
+      max-width: 440px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-image {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-image .glass {
+      padding: 24px 24px 10px 24px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      border-radius: 80px 80px 40px 40px;
+      transform: rotate(1deg);
+    }
+    .hero-image i {
+      font-size: 12rem;
+      color: #6a8e7a;
+      opacity: 0.8;
+      filter: drop-shadow(0 16px 32px rgba(0,0,0,0.02));
+    }
+    @media (max-width: 880px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero h1 { font-size: 2.8rem; }
+      .hero p { margin: 20px auto; }
+      .hero-buttons { justify-content: center; }
+    }
+
+    /* sections */
+    section {
+      margin: 72px 0;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      color: #2e423a;
+      letter-spacing: -0.5px;
+    }
+    .section-title i {
+      color: #7f9f8f;
+      margin-right: 12px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 32px;
+      padding: 28px 20px;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.02);
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgba(183, 201, 176, 0.3);
+    }
+    .card i {
+      font-size: 2.6rem;
+      color: #6a8e7a;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+    .card p { color: #4d5f57; font-size: 0.95rem; }
+
+    /* trainer cards */
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 28px;
+    }
+    .trainer-card {
+      background: rgba(255,255,255,0.45);
+      backdrop-filter: blur(6px);
+      border-radius: 40px;
+      padding: 24px 12px 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .trainer-card i {
+      font-size: 4.2rem;
+      color: #8aa99b;
+      background: rgba(183, 201, 176, 0.15);
+      padding: 18px;
+      border-radius: 60px;
+    }
+    .trainer-card h4 { margin: 12px 0 4px; }
+    .trainer-card .meta { font-size: 0.8rem; color: #5c7166; }
+
+    /* membership */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 30px;
+    }
+    .plan {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 32px 18px;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: 0.2s;
+    }
+    .plan.popular {
+      background: rgba(183, 201, 176, 0.18);
+      border-color: #b7c9b0;
+    }
+    .plan h3 { font-size: 1.8rem; font-weight: 500; }
+    .plan .price { font-size: 2rem; font-weight: 600; color: #2a4237; }
+    .plan ul { list-style: none; margin: 20px 0; }
+    .plan li { padding: 4px 0; font-size: 0.95rem; }
+
+    /* gallery preview */
+    .gallery-mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 16px;
+    }
+    .gallery-mini .gal-item {
+      background: #dce8da;
+      border-radius: 28px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4b6b5a;
+      font-weight: 500;
+      background: rgba(183, 201, 176, 0.2);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .gallery-mini i { font-size: 2.4rem; opacity: 0.6; }
+
+    /* footer / contact */
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.35);
+      backdrop-filter: blur(6px);
+      padding: 36px 28px;
+      border-radius: 60px;
+      margin: 40px 0;
+    }
+    .contact-info div { flex: 1; min-width: 140px; }
+    .contact-info i { color: #6a8e7a; margin-right: 10px; width: 24px; }
+
+    .footer {
+      text-align: center;
+      padding: 32px 0;
+      border-top: 1px solid rgba(183, 201, 176, 0.2);
+      margin-top: 40px;
+      color: #4d665a;
+    }
+
+    /* responsive touches */
+    @media (max-width: 600px) {
+      .navbar { flex-direction: column; align-items: start; }
+      .nav-links { gap: 14px; font-size: 0.9rem; }
+      .hero h1 { font-size: 2.2rem; }
+    }
+    /* scroll animation hint (light) */
+    .fade-up {
+      opacity: 0.9;
+      transition: 0.3s ease;
+    }
+    .glass {
+      transition: 0.25s;
+    }
+    /* simple glassmorphism extras */
+    .badge {
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(4px);
+      padding: 6px 20px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    /* yoga logo repeated in header */
+    .yoga-icon {
+      background: rgba(183, 201, 176, 0.2);
+      padding: 6px 10px 6px 8px;
+      border-radius: 60px;
+    }
+  </style>
+</head>
+<body>
+  <!-- header with yoga logo -->
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-spa"></i>
+        <span>ZenFlow</span> <span style="font-weight:300; -webkit-text-fill-color: #5a7a6a;">Yoga</span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Classes</a>
+        <a href="#">Trainers</a>
+        <a href="#">Membership</a>
+        <a href="#">Contact</a>
+        <a href="#" class="btn btn-outline" style="padding:8px 22px;">Login</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <div class="badge" style="margin-bottom:16px;"><i class="fas fa-leaf" style="margin-right:6px;"></i> since 2018</div>
+        <h1><i class="fas fa-om"></i> Find Your Balance, Strength & Inner Peace.</h1>
+        <p>ZenFlow Yoga Studio — Himmatnagar, Gujarat. Premium wellness for body & mind.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn">Explore Classes</a>
+          <a href="#" class="btn btn-outline">Join Now</a>
+        </div>
+        <div style="margin-top:28px; display:flex; gap:18px; flex-wrap:wrap; font-size:0.9rem; color:#4d665a;">
+          <span><i class="fas fa-clock" style="color:#6a8e7a;"></i> Mon-Fri 6am–9pm</span>
+          <span><i class="fas fa-map-pin"></i> Himmatnagar, GJ</span>
+          <span><i class="fas fa-phone-alt"></i> +91 98765 43210</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="glass" style="padding:20px 20px 6px 20px;">
+          <i class="fas fa-spa" style="font-size:10rem; color:#5f826f;"></i>
+          <p style="text-align:center; margin:6px 0 0; font-weight:300; letter-spacing:1px;">🧘 ZenFlow</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about yoga & benefits -->
+  <div class="container">
+    <section>
+      <div class="cards-grid">
+        <div class="card"><i class="fas fa-seedling"></i><h3>About Yoga</h3><p>Holistic practice uniting breath, movement & meditation. Since 2018, we’ve guided thousands.</p></div>
+        <div class="card"><i class="fas fa-heart"></i><h3>Benefits</h3><p>Flexibility, stress reduction, strength, mental clarity — transformative wellness.</p></div>
+        <div class="card"><i class="fas fa-users"></i><h3>Trainer Intro</h3><p>Emma Wilson & expert instructors, certified & deeply caring.</p></div>
+        <div class="card"><i class="fas fa-image"></i><h3>Gallery Preview</h3><p>Meditation hall, sessions, workshops — serene visuals.</p></div>
+      </div>
+    </section>
+
+    <!-- featured classes (sample) -->
+    <section>
+      <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> Featured Classes</h2>
+      <div class="cards-grid">
+        <div class="card"><i class="fas fa-sun"></i><h3>Hatha Yoga</h3><p>Foundation poses & breathwork. 60 min · Beginner · Emma</p><a href="#" class="btn" style="padding:6px 20px; font-size:0.8rem; margin-top:12px;">Book Now</a></div>
+        <div class="card"><i class="fas fa-wind"></i><h3>Vinyasa Flow</h3><p>Dynamic sequence linking breath & movement. 75 min · Intermediate</p><a href="#" class="btn" style="padding:6px 20px; font-size:0.8rem; margin-top:12px;">Book Now</a></div>
+        <div class="card"><i class="fas fa-moon"></i><h3>Yin Yoga</h3><p>Deep stretch, long holds. 60 min · All levels · evening</p><a href="#" class="btn" style="padding:6px 20px; font-size:0.8rem; margin-top:12px;">Book Now</a></div>
+      </div>
+    </section>
+
+    <!-- trainers -->
+    <section>
+      <h2 class="section-title"><i class="fas fa-user-tie"></i> Our Trainers</h2>
+      <div class="trainer-grid">
+        <div class="trainer-card"><i class="fas fa-user-circle"></i><h4>Emma Wilson</h4><div class="meta">Founder · E-RYT 500</div><div class="meta">Hatha, Vinyasa, Meditation</div></div>
+        <div class="trainer-card"><i class="fas fa-user-circle"></i><h4>Ravi Singh</h4><div class="meta">Ashtanga · 12 yrs</div><div class="meta">Power Yoga, Pranayama</div></div>
+        <div class="trainer-card"><i class="fas fa-user-circle"></i><h4>Priya Desai</h4><div class="meta">Yin · Prenatal</div><div class="meta">Stress Relief, Kids Yoga</div></div>
+        <div class="trainer-card"><i class="fas fa-user-circle"></i><h4>Ankit Shah</h4><div class="meta">Corporate · Fitness</div><div class="meta">Weight Loss, Senior Yoga</div></div>
+      </div>
+    </section>
+
+    <!-- membership plans -->
+    <section>
+      <h2 class="section-title"><i class="fas fa-crown"></i> Membership Plans</h2>
+      <div class="plan-grid">
+        <div class="plan"><h3>Basic</h3><div class="price">₹1,299</div><ul><li>12 Classes</li><li>Group Sessions</li></ul><a href="#" class="btn" style="padding:8px 30px;">Sign Up</a></div>
+        <div class="plan popular"><h3>Premium</h3><div class="price">₹2,499</div><ul><li>Unlimited Classes</li><li>Meditation + Diet Consult</li></ul><a href="#" class="btn" style="padding:8px 30px;">Get Premium</a></div>
+        <div class="plan"><h3>VIP</h3><div class="price">₹4,999</div><ul><li>Personal Trainer</li><li>Nutrition Plan · Priority</li><li>Wellness Assessment</li></ul><a href="#" class="btn" style="padding:8px 30px;">Join VIP</a></div>
+      </div>
+    </section>
+
+    <!-- gallery mini + testimonials -->
+    <section>
+      <div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:space-between;">
+        <div style="flex:2; min-width:220px;">
+          <h3><i class="fas fa-images"></i> Gallery</h3>
+          <div class="gallery-mini">
+            <div class="gal-item"><i class="fas fa-image"></i> Studio</div>
+            <div class="gal-item"><i class="fas fa-image"></i> Session</div>
+            <div class="gal-item"><i class="fas fa-image"></i> Meditation</div>
+            <div class="gal-item"><i class="fas fa-image"></i> Workshop</div>
+          </div>
+        </div>
+        <div style="flex:1; min-width:160px; background:rgba(255,255,255,0.2); backdrop-filter:blur(4px); border-radius:40px; padding:20px;">
+          <i class="fas fa-quote-right" style="color:#6a8e7a;"></i>
+          <p style="font-style:italic;">“ZenFlow transformed my life. Peaceful, professional, and deeply caring.”</p>
+          <p style="font-weight:500;">— Ananya R.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact CTA & extra -->
+    <div class="contact-info glass" style="margin:40px 0;">
+      <div><i class="fas fa-map-marker-alt"></i> Himmatnagar, Gujarat</div>
+      <div><i class="fas fa-phone-alt"></i> +91 98765 43210</div>
+      <div><i class="fas fa-envelope"></i> info@zenflowyoga.com</div>
+      <div><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp</div>
+      <div><i class="fas fa-clock"></i> Mon–Sat 6am–9pm</div>
+    </div>
+
+    <!-- extra features hint (dark/light mode, etc) -->
+    <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:20px 0 10px;">
+      <span class="badge"><i class="fas fa-moon"></i> Dark mode</span>
+      <span class="badge"><i class="fas fa-globe"></i> Multi-language</span>
+      <span class="badge"><i class="fas fa-bolt"></i> PWA ready</span>
+      <span class="badge"><i class="fas fa-shield-alt"></i> WCAG</span>
+      <span class="badge"><i class="fas fa-chart-line"></i> Analytics</span>
+    </div>
+
+    <!-- footer -->
+    <div class="footer">
+      <p><i class="fas fa-spa" style="color:#6a8e7a;"></i> ZenFlow Yoga Studio · © 2026 · Find your balance.</p>
+      <p style="font-size:0.8rem; opacity:0.7;">Premium wellness · Himmatnagar · +91 98765 43210</p>
+      <div style="display:flex; gap:16px; justify-content:center; margin-top:8px;">
+        <i class="fab fa-instagram"></i><i class="fab fa-facebook"></i><i class="fab fa-youtube"></i><i class="fab fa-twitter"></i>
+      </div>
+    </div>
+  </div>
+  <!-- subtle scroll / interactive note: all glassmorphism + yoga logo -->
+  <div style="position:fixed; bottom:16px; right:16px; background:rgba(255,255,255,0.3); backdrop-filter:blur(10px); padding:8px 16px; border-radius:60px; font-size:0.7rem; border:1px solid rgba(255,255,255,0.2);">
+    <i class="fas fa-om"></i> ZenFlow
+  </div>
+</body>
+</html>
